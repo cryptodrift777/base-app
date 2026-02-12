@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Base Dino Tx Runner</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <h1>🦖 Base Dino Tx Runner</h1>
+      <p class="subtitle">Каждый прыжок отправляет транзакцию в сеть Base.</p>
+
+      <section class="controls">
+        <button id="connectWallet">Подключить кошелёк</button>
+        <label>
+          Адрес контракта (с методом <code>recordJump()</code>)
+          <input id="contractAddress" type="text" placeholder="0x..." />
+        </label>
+        <button id="saveContract">Сохранить адрес контракта</button>
+      </section>
+
+      <section class="hud">
+        <span>Счёт: <strong id="score">0</strong></span>
+        <span>Прыжки с tx: <strong id="jumpCount">0</strong></span>
+        <span>Статус: <strong id="status">Кошелёк не подключён</strong></span>
+      </section>
+
+      <section class="game-shell">
+        <div id="game" class="game" aria-label="Dino game area">
+          <div id="dino" class="dino">🦖</div>
+          <div id="obstacle" class="obstacle">🌵</div>
+        </div>
+      </section>
+
+      <details>
+        <summary>Как это работает</summary>
+        <ol>
+          <li>Подключите MetaMask / Coinbase Wallet.</li>
+          <li>Переключитесь на сеть Base.</li>
+          <li>Укажите контракт с функцией <code>recordJump()</code> и сохраните.</li>
+          <li>Нажмите <kbd>Пробел</kbd> или <kbd>↑</kbd> для прыжка.</li>
+        </ol>
+      </details>
+    </main>
+  </body>
+</html>

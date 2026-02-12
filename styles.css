@@ -1,0 +1,113 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #091122, #0d1d3b);
+  color: #e7efff;
+}
+
+.app {
+  width: min(960px, 92vw);
+  margin: 2rem auto;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: #a7c0ff;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  background: #101d3a;
+  border: 1px solid #2d457c;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+button,
+input {
+  border-radius: 8px;
+  border: 1px solid #4664a7;
+  background: #1b2b54;
+  color: inherit;
+  padding: 0.65rem 0.75rem;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.game-shell {
+  border: 1px solid #2d457c;
+  border-radius: 12px;
+  background: #101a33;
+  padding: 1rem;
+}
+
+.game {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #182d5a 0%, #122349 70%, #0f1d39 100%);
+}
+
+.dino,
+.obstacle {
+  position: absolute;
+  bottom: 16px;
+  font-size: 2rem;
+}
+
+.dino {
+  left: 48px;
+  transition: transform 90ms linear;
+}
+
+.dino.jumping {
+  animation: jump 520ms ease-out;
+}
+
+.obstacle {
+  right: -40px;
+}
+
+@keyframes jump {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-112px);
+  }
+  65% {
+    transform: translateY(-112px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
